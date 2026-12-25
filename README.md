@@ -20,13 +20,33 @@ Key features used in this project:
 
 ## Methodology
 
-Burp Suite Community Edition was installed on Windows and the browser's proxy settings were pointed through it, so all web traffic passed through the tool. The Proxy feature was used to intercept HTTP/HTTPS requests and examine their headers, cookies, and parameters. The Repeater feature was then used to resend and modify requests and observe the server's responses. Each step was documented with screenshots.
+Burp Suite Community Edition was installed on Windows and the browser's proxy settings were pointed through it, so all web traffic passed through the tool. Testing was carried out against **AltoroMutual (demo.testfire.net)**, a deliberately vulnerable demo banking application published by HCL for security-testing practice — not a real website. The Proxy feature was used to intercept HTTP/HTTPS requests and examine their headers, cookies, and parameters. The Repeater feature was then used to resend and modify requests and observe the server's responses. Each step was documented with screenshots.
 
 ## Key finding
 
 Using Repeater, a login request was modified so that the `uid` parameter carried a classic SQL injection payload (`admin' OR 1=1 --`). The server answered with an HTTP 302 redirect, meaning the database accepted the altered query and logged the session in. Rendering that response in the browser confirmed access to the application's internal dashboard **without a valid password** — a SQL injection authentication bypass.
 
 This is a well-known textbook vulnerability. It is included here to show why the prevention steps below matter.
+
+## Screenshots
+
+Captured during testing against the AltoroMutual demo site.
+
+**1. Proxy intercepting the login request** — the login POST is paused in the Proxy before it reaches the server, showing the parameters in transit.
+
+![Proxy intercepting the login request](images/01-proxy-intercept-login.png)
+
+**2. Inspecting the intercepted request** — the same captured login request with its parameters and cookies visible in the Proxy.
+
+![Inspecting the intercepted request](images/02-proxy-intercept-login.png)
+
+**3. Repeater — resending and inspecting a request** — a request is resent through Repeater and the server's response is examined side by side.
+
+![Repeater request and response](images/03-repeater-request-response.png)
+
+**4. Authenticated dashboard** — the AltoroMutual account dashboard reached during the session.
+
+![Authenticated dashboard](images/04-authenticated-dashboard.png)
 
 ## Recommendations
 
