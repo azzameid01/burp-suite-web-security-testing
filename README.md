@@ -20,7 +20,7 @@ Key features used in this project:
 
 ## Methodology
 
-Burp Suite Community Edition was installed on Windows and the browser's proxy settings were pointed through it, so all web traffic passed through the tool. Testing was carried out against **AltoroMutual (demo.testfire.net)**, a deliberately vulnerable demo banking application published by HCL for security-testing practice — not a real website. The Proxy feature was used to intercept HTTP/HTTPS requests and examine their headers, cookies, and parameters. The Repeater feature was then used to resend and modify requests and observe the server's responses. Each step was documented with screenshots.
+Burp Suite Community Edition was installed on Windows and the browser's proxy settings were pointed through it, so all web traffic passed through the tool. Testing was carried out against **AltoroMutual (demo.testfire.net)**, a deliberately vulnerable demo banking application published by HCL for security-testing practice — not a real website. The Proxy feature was used to intercept HTTP/HTTPS requests and examine their headers, cookies, and parameters. The Repeater feature was then used to resend and modify requests and observe the server's responses. SQL injection was explored further against **PortSwigger's Web Security Academy** labs — an official, legal training environment — using Repeater, Intruder, and Decoder. Each step was documented with screenshots.
 
 ## Key finding
 
@@ -47,6 +47,24 @@ Captured during testing against the AltoroMutual demo site.
 **4. Authenticated dashboard** — the AltoroMutual account dashboard reached during the session.
 
 ![Authenticated dashboard](images/04-authenticated-dashboard.png)
+
+### SQL injection testing (PortSwigger Web Security Academy)
+
+**5. Decoder — encoding a payload** — Burp's Decoder used to encode and decode a SQL injection payload (`' OR 1=1--`).
+
+![Decoder encoding a payload](images/05-decoder-payload-encoding.png)
+
+**6. Intruder — testing multiple payloads** — a set of SQL injection payloads is sent automatically; the differing status codes and response lengths show which payloads change how the query behaves.
+
+![Intruder SQL injection attack](images/06-intruder-sqli-attack.png)
+
+**7. Repeater — confirming the injection** — injecting `category=Pets' OR 1=1--` into the filter parameter returns the full product list, confirming the SQL injection. (Session cookie redacted.)
+
+![Repeater SQL injection in the filter parameter](images/07-repeater-sqli-filter.png)
+
+**8. Proxy history — the vulnerable lab** — requests captured while testing the SQL injection lab. (Session cookies redacted.)
+
+![Proxy history of the SQL injection lab](images/08-proxy-history-sqli-lab.png)
 
 ## Recommendations
 
